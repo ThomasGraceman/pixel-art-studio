@@ -27,8 +27,23 @@ Describe what you want, share a reference or palette, and get editable sources w
 
 ![Hand-drawn side-scroller scene with a full HUD](skills/pixel-art-studio/assets/examples/side-scroller/hud/screens/hud.png)
 
+## About this fork
+
+> I am **Taha "Bartender" Hoseinpour** ([@ThomasGraceman](https://github.com/ThomasGraceman)). I study theoretical computer science at SUT, and I serve my art the way I serve coffee: measured, repeatable, and hot. This is my fork of [MingfengHong/pixel-art-studio](https://github.com/MingfengHong/pixel-art-studio). I keep the upstream skill as it is and add one route on top: give the agent reference art, and it measures the style, writes the pixels in code, and checks the result in a loop.
+>
+> [My site](https://thomasgraceman.github.io/) · [What I changed below](#what-changed-in-this-fork) · [Full analysis](CHANGES.md)
+
+### What changed in this fork
+
+- **New style-matched generation route.** The agent extracts a style profile from reference images, writes the asset in code, then renders, pixelizes onto the reference palette, and inspects the result. [code-generation.md](skills/pixel-art-studio/references/code-generation.md) documents every step. [SKILL.md](skills/pixel-art-studio/SKILL.md) now names this route as the fork's default for new assets that must match reference art.
+- **Five new tools.** `style_extract.py` reads the style from references. `pixelize.py` snaps any image onto a clean grid and palette. `generate_set.py` runs render, pixelize and inspect in one command. `pixelforge.py` is a drawing library with OKLCH ramps and isometric helpers. `ascii_preview.py` prints an asset as text for review without vision.
+- **Three generated examples.** `hero-knight` (64×64, plain Pillow), `hero-knight-hd` (160×160, `pixelforge`, 3 critique rounds) and `iso-block` (256×256 isometric building, 3 critique rounds). All three pass `inspect`.
+- **Measured style profile.** `measurements/` holds the profile from three 256×256 references, the palette preview, the comparison sheets, and the block-size test runs.
+- **Docs.** [CHANGES.md](CHANGES.md) explains the analysis and the results. This README and [the Chinese README](README.zh-CN.md) describe the new route. The other upstream files are unchanged.
+
 ## Contents
 
+- [About this fork](#about-this-fork)
 - [What you can make](#what-you-can-make)
 - [Installation](#installation)
 - [Usage](#usage)

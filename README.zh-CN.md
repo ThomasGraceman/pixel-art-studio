@@ -27,8 +27,23 @@
 
 ![带完整 HUD 的手绘横版场景](skills/pixel-art-studio/assets/examples/side-scroller/hud/screens/hud.png)
 
+## 关于本分支
+
+> 我是 **Taha "Bartender" Hoseinpour**（[@ThomasGraceman](https://github.com/ThomasGraceman)）。我在 SUT 学习理论计算机科学，调校作品就像调咖啡：先量好，再复现，趁热上桌。这是我对 [MingfengHong/pixel-art-studio](https://github.com/MingfengHong/pixel-art-studio) 的分支。上游的 Skill 保持原样，我只在上面加了一条路线：把参考图交给助手，它测量风格、用代码写出像素，再循环检查结果。
+>
+> [我的主页](https://thomasgraceman.github.io/) · [仓库变更](#本分支的变更) · [完整分析](CHANGES.md)
+
+### 本分支的变更
+
+- **新增风格匹配生成路线。** 助手从参考图提取风格档案，用代码写出素材，再渲染、吸附到参考调色板并检查结果。每一步见 [code-generation.md](skills/pixel-art-studio/references/code-generation.md)。[SKILL.md](skills/pixel-art-studio/SKILL.md) 已把这条路线列为匹配参考风格时的默认做法。
+- **五个新工具。** `style_extract.py` 从参考图读取风格。`pixelize.py` 把任意图像对齐到干净的网格与调色板。`generate_set.py` 一条命令完成渲染、像素化与检查。`pixelforge.py` 是带 OKLCH 阶梯与等距投影辅助的绘图库。`ascii_preview.py` 把素材打印成文本，供无法查看图像的模型检查。
+- **三个生成示例。** `hero-knight`（64×64，纯 Pillow）、`hero-knight-hd`（160×160，基于 `pixelforge`，经过 3 轮审阅）和 `iso-block`（256×256 等距建筑，经过 3 轮审阅）。三者都通过 `inspect`。
+- **实测风格档案。** `measurements/` 保存三张 256×256 参考图的风格档案、调色板预览、对照图，以及分块尺寸的测试结果。
+- **文档。** [CHANGES.md](CHANGES.md) 说明分析和结果。本 README 与[英文 README](README.md) 介绍新路线。其他上游文件未改动。
+
 ## 目录
 
+- [关于本分支](#关于本分支)
 - [可以制作什么](#可以制作什么)
 - [安装](#安装)
 - [使用](#使用)
