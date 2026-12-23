@@ -33,6 +33,7 @@ Describe what you want, share a reference or palette, and get editable sources w
 - [Installation](#installation)
 - [Usage](#usage)
 - [Hand-drawn art](#hand-drawn-art)
+- [Style-matched generation](#style-matched-generation)
 - [Create a UI kit](#create-a-ui-kit)
 - [Generate a character](#generate-a-character)
 - [Maps, image editing and animation](#maps-image-editing-and-animation)
@@ -238,6 +239,47 @@ python skills/pixel-art-studio/scripts/tilemap.py skills/pixel-art-studio/assets
 
 ![RPG dialogue over a town](skills/pixel-art-studio/assets/examples/interface-kit/screens/dialogue.png)
 
+## Style-matched generation
+
+This fork adds a code-authored route for new assets that must match existing reference art. Instead of typing every pixel by hand, the agent measures the references, writes a drawing script or grid source, then renders, pixelizes and checks the result in a loop. The full route is in [code-generation.md](skills/pixel-art-studio/references/code-generation.md), and [CHANGES.md](CHANGES.md) explains the changes in this update.
+
+```text
+references → style profile → model writes grid source → pixelize → inspect → refine
+```
+
+```bash
+python skills/pixel-art-studio/scripts/style_extract.py REF1.png REF2.png --out style.json --max-colors 48 --preview palette.png
+python skills/pixel-art-studio/scripts/generate_set.py SOURCE.json --style style.json --out output/NAME --block 1 --scale 6
+python skills/pixel-art-studio/scripts/ascii_preview.py output/NAME/pixelized/pixelized.png --mode lum --step 3
+```
+
+| New tool | What it does |
+|---|---|
+| `scripts/style_extract.py` | Extracts a style profile from reference PNGs: grid pitch and native pixel size, OKLab palette, shade ramps, outline color, binary alpha. |
+| `scripts/pixelize.py` | Forces an image onto the target grid and reference palette: optional background key and block-majority downscale, OKLab palette snap, isolated-pixel removal, binary alpha, optional outline. Writes a PNG and an editable grid JSON. |
+| `scripts/generate_set.py` | Runs render → pixelize → inspect in one command and writes `run.json` with the results. Exits 0 when inspect passes. |
+| `scripts/pixelforge.py` | Library for code-authored pixel art: OKLCH hue-shifted ramps, a pixel-grid canvas, and 2:1 isometric helpers. Used from a generator script, not from the command line. |
+| `scripts/ascii_preview.py` | Prints a grid JSON or PNG as text (lightness or hue mode, optional step and crop) so a model without image input can review the asset. |
+
+### Generated examples
+
+The [generated examples](skills/pixel-art-studio/assets/generated) are code-authored sources and the scripts that write them:
+
+| Example | Canvas | Authored → snapped colors | Result |
+|---|---|---|---|
+| [hero-knight](skills/pixel-art-studio/assets/generated/hero-knight) | 64×64 | 15 → 12 | Plain Pillow script; inspect passes. First end-to-end test of the pipeline. |
+| [hero-knight-hd](skills/pixel-art-studio/assets/generated/hero-knight-hd) | 160×160 | 35 → 28 | Built on `pixelforge`; inspect passes. 13,463 visible pixels (14.9× the 64 px knight); near-black share 17.8 % (was 43.9 %); top-3 flat-color share 42.4 % (was 60.5 %). |
+| [iso-block](skills/pixel-art-studio/assets/generated/iso-block) | 256×256 | 63 → 47 | Isometric building built on `pixelforge`; inspect passes. Top-3 flat-color share 32.7 % (was 46.1 % in round 2). |
+
+The [measurements](measurements) folder holds the style profile from the three 256×256 references (`style.json`: pitch 1, binary alpha, 52–58 visible colors each, 48 palette clusters each), the palette preview and the comparison sheets used to judge density and color against the references. The reference images themselves are not in the repository.
+
+### Results and limits
+
+- All three examples pass `inspect` (binary alpha, color cap, clean grid). They were reviewed with text previews and color histograms because the authoring model had no image input; the look was not judged by eye in that environment.
+- Passing `inspect` does not prove the image looks right: palette snapping can merge two close colors. Check the preview.
+- Code-composed lines are cleaner but more regular than hand-drawn art. Characters are harder than buildings. Treat output as a strong draft to review visually.
+- At 128–256 px, use a generator script with `pixelforge.py`. Keep hand-typed rows for 48–64 px sprites.
+
 ## Create a UI kit
 
 Generate an RPG interface (town HUD, dialogue, inventory and equipment, battle, shop, character select) from the repository root:
@@ -343,6 +385,7 @@ The skill follows the [progressive disclosure](https://agentskills.io/specificat
 ```text
 pixel-art-studio/
 ├── INSTALL.md                        Install runbook for agents
+├── CHANGES.md                        Analysis of the style-matched generation update
 ├── .claude-plugin/marketplace.json   Claude Code plugin marketplace entry
 ├── skills/pixel-art-studio/          The skill (install this folder)
 │   ├── SKILL.md                      Entry point: workflow and commands
@@ -350,6 +393,7 @@ pixel-art-studio/
 │   ├── scripts/                      Grid, tilemap, UI, character, world, image and animation tools
 │   │   └── pixellab.py               Optional PixelLab client (not needed by other tools)
 │   ├── assets/examples/              Example sources and rendered outputs
+│   ├── assets/generated/             Code-authored example sources and generator scripts
 │   ├── assets/templates/             Character grids, browser preview, style brief
 │   ├── assets/kenney/                Selected CC0 reference tiles
 │   ├── agents/openai.yaml            Codex display metadata

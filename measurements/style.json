@@ -1,0 +1,1933 @@
+{
+  "format": "pixel-art-studio-style-v1",
+  "max_colors": 48,
+  "images": [
+    {
+      "image": "1.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha": true,
+      "bbox": [
+        41,
+        17,
+        200,
+        249
+      ],
+      "footprint": [
+        159,
+        232
+      ],
+      "grid_pitch": 1,
+      "grid_pitch_confidence": 0.599,
+      "native_pixel_size": [
+        159,
+        232
+      ],
+      "visible_rgba_colors": 58,
+      "clusters": [
+        {
+          "hex": "#000000",
+          "count": 4557,
+          "share": 0.2348,
+          "family": "neutral",
+          "oklab_l": 0.0
+        },
+        {
+          "hex": "#474739",
+          "count": 1763,
+          "share": 0.0909,
+          "family": "neutral",
+          "oklab_l": 0.3935
+        },
+        {
+          "hex": "#262725",
+          "count": 1310,
+          "share": 0.0675,
+          "family": "neutral",
+          "oklab_l": 0.2709
+        },
+        {
+          "hex": "#7d2930",
+          "count": 945,
+          "share": 0.0487,
+          "family": "red",
+          "oklab_l": 0.4092
+        },
+        {
+          "hex": "#504e44",
+          "count": 874,
+          "share": 0.045,
+          "family": "neutral",
+          "oklab_l": 0.4226
+        },
+        {
+          "hex": "#571722",
+          "count": 814,
+          "share": 0.0419,
+          "family": "red",
+          "oklab_l": 0.3138
+        },
+        {
+          "hex": "#403d31",
+          "count": 727,
+          "share": 0.0375,
+          "family": "neutral",
+          "oklab_l": 0.3592
+        },
+        {
+          "hex": "#15161a",
+          "count": 656,
+          "share": 0.0338,
+          "family": "neutral",
+          "oklab_l": 0.2009
+        },
+        {
+          "hex": "#403630",
+          "count": 591,
+          "share": 0.0305,
+          "family": "neutral",
+          "oklab_l": 0.3416
+        },
+        {
+          "hex": "#2f2525",
+          "count": 569,
+          "share": 0.0293,
+          "family": "neutral",
+          "oklab_l": 0.276
+        },
+        {
+          "hex": "#1f221d",
+          "count": 477,
+          "share": 0.0246,
+          "family": "neutral",
+          "oklab_l": 0.247
+        },
+        {
+          "hex": "#303328",
+          "count": 450,
+          "share": 0.0232,
+          "family": "neutral",
+          "oklab_l": 0.3144
+        },
+        {
+          "hex": "#5d5744",
+          "count": 398,
+          "share": 0.0205,
+          "family": "yellow",
+          "oklab_l": 0.4569
+        },
+        {
+          "hex": "#2a1d1d",
+          "count": 376,
+          "share": 0.0194,
+          "family": "neutral",
+          "oklab_l": 0.2468
+        },
+        {
+          "hex": "#2e2d2b",
+          "count": 349,
+          "share": 0.018,
+          "family": "neutral",
+          "oklab_l": 0.2975
+        },
+        {
+          "hex": "#deb18e",
+          "count": 334,
+          "share": 0.0172,
+          "family": "orange",
+          "oklab_l": 0.7923
+        },
+        {
+          "hex": "#1e1914",
+          "count": 316,
+          "share": 0.0163,
+          "family": "neutral",
+          "oklab_l": 0.2175
+        },
+        {
+          "hex": "#2e0d15",
+          "count": 293,
+          "share": 0.0151,
+          "family": "red",
+          "oklab_l": 0.2168
+        },
+        {
+          "hex": "#1d1d1d",
+          "count": 277,
+          "share": 0.0143,
+          "family": "neutral",
+          "oklab_l": 0.2308
+        },
+        {
+          "hex": "#372b25",
+          "count": 257,
+          "share": 0.0132,
+          "family": "neutral",
+          "oklab_l": 0.3007
+        },
+        {
+          "hex": "#757160",
+          "count": 241,
+          "share": 0.0124,
+          "family": "yellow",
+          "oklab_l": 0.5472
+        },
+        {
+          "hex": "#42131e",
+          "count": 238,
+          "share": 0.0123,
+          "family": "red",
+          "oklab_l": 0.2674
+        },
+        {
+          "hex": "#514334",
+          "count": 208,
+          "share": 0.0107,
+          "family": "orange",
+          "oklab_l": 0.393
+        },
+        {
+          "hex": "#343432",
+          "count": 193,
+          "share": 0.0099,
+          "family": "neutral",
+          "oklab_l": 0.3243
+        },
+        {
+          "hex": "#752d33",
+          "count": 192,
+          "share": 0.0099,
+          "family": "red",
+          "oklab_l": 0.4017
+        },
+        {
+          "hex": "#63645e",
+          "count": 164,
+          "share": 0.0085,
+          "family": "neutral",
+          "oklab_l": 0.5004
+        },
+        {
+          "hex": "#583a2a",
+          "count": 162,
+          "share": 0.0083,
+          "family": "orange",
+          "oklab_l": 0.3791
+        },
+        {
+          "hex": "#c08971",
+          "count": 162,
+          "share": 0.0083,
+          "family": "orange",
+          "oklab_l": 0.6783
+        },
+        {
+          "hex": "#40403d",
+          "count": 159,
+          "share": 0.0082,
+          "family": "neutral",
+          "oklab_l": 0.3705
+        },
+        {
+          "hex": "#845b3e",
+          "count": 155,
+          "share": 0.008,
+          "family": "orange",
+          "oklab_l": 0.5081
+        },
+        {
+          "hex": "#483027",
+          "count": 147,
+          "share": 0.0076,
+          "family": "orange",
+          "oklab_l": 0.335
+        },
+        {
+          "hex": "#6a242d",
+          "count": 135,
+          "share": 0.007,
+          "family": "red",
+          "oklab_l": 0.3686
+        },
+        {
+          "hex": "#ab7958",
+          "count": 125,
+          "share": 0.0064,
+          "family": "orange",
+          "oklab_l": 0.6188
+        },
+        {
+          "hex": "#180d00",
+          "count": 106,
+          "share": 0.0055,
+          "family": "yellow",
+          "oklab_l": 0.1703
+        },
+        {
+          "hex": "#675835",
+          "count": 104,
+          "share": 0.0054,
+          "family": "yellow",
+          "oklab_l": 0.4664
+        },
+        {
+          "hex": "#9e6c5b",
+          "count": 102,
+          "share": 0.0053,
+          "family": "orange",
+          "oklab_l": 0.5791
+        },
+        {
+          "hex": "#000000",
+          "count": 100,
+          "share": 0.0052,
+          "family": "neutral",
+          "oklab_l": 0.0
+        },
+        {
+          "hex": "#6b4c3a",
+          "count": 85,
+          "share": 0.0044,
+          "family": "orange",
+          "oklab_l": 0.4454
+        },
+        {
+          "hex": "#e6dfd3",
+          "count": 67,
+          "share": 0.0035,
+          "family": "neutral",
+          "oklab_l": 0.9059
+        },
+        {
+          "hex": "#97433e",
+          "count": 64,
+          "share": 0.0033,
+          "family": "red",
+          "oklab_l": 0.4916
+        },
+        {
+          "hex": "#999891",
+          "count": 39,
+          "share": 0.002,
+          "family": "neutral",
+          "oklab_l": 0.6784
+        },
+        {
+          "hex": "#180000",
+          "count": 32,
+          "share": 0.0016,
+          "family": "red",
+          "oklab_l": 0.1313
+        },
+        {
+          "hex": "#ca684b",
+          "count": 27,
+          "share": 0.0014,
+          "family": "orange",
+          "oklab_l": 0.6261
+        },
+        {
+          "hex": "#d24b39",
+          "count": 20,
+          "share": 0.001,
+          "family": "orange",
+          "oklab_l": 0.5952
+        },
+        {
+          "hex": "#659ba4",
+          "count": 12,
+          "share": 0.0006,
+          "family": "magenta",
+          "oklab_l": 0.6551
+        },
+        {
+          "hex": "#f49365",
+          "count": 12,
+          "share": 0.0006,
+          "family": "orange",
+          "oklab_l": 0.7552
+        },
+        {
+          "hex": "#f2b963",
+          "count": 11,
+          "share": 0.0006,
+          "family": "yellow",
+          "oklab_l": 0.8209
+        },
+        {
+          "hex": "#a52416",
+          "count": 10,
+          "share": 0.0005,
+          "family": "orange",
+          "oklab_l": 0.473
+        }
+      ],
+      "ramps": [
+        {
+          "family": "neutral",
+          "shades": [
+            {
+              "hex": "#000000",
+              "oklab_l": 0.0,
+              "share": 0.2348
+            },
+            {
+              "hex": "#000000",
+              "oklab_l": 0.0,
+              "share": 0.0052
+            },
+            {
+              "hex": "#15161a",
+              "oklab_l": 0.2009,
+              "share": 0.0338
+            },
+            {
+              "hex": "#1e1914",
+              "oklab_l": 0.2175,
+              "share": 0.0163
+            },
+            {
+              "hex": "#1d1d1d",
+              "oklab_l": 0.2308,
+              "share": 0.0143
+            },
+            {
+              "hex": "#2a1d1d",
+              "oklab_l": 0.2468,
+              "share": 0.0194
+            },
+            {
+              "hex": "#1f221d",
+              "oklab_l": 0.247,
+              "share": 0.0246
+            },
+            {
+              "hex": "#262725",
+              "oklab_l": 0.2709,
+              "share": 0.0675
+            },
+            {
+              "hex": "#2f2525",
+              "oklab_l": 0.276,
+              "share": 0.0293
+            },
+            {
+              "hex": "#2e2d2b",
+              "oklab_l": 0.2975,
+              "share": 0.018
+            },
+            {
+              "hex": "#372b25",
+              "oklab_l": 0.3007,
+              "share": 0.0132
+            },
+            {
+              "hex": "#303328",
+              "oklab_l": 0.3144,
+              "share": 0.0232
+            },
+            {
+              "hex": "#343432",
+              "oklab_l": 0.3243,
+              "share": 0.0099
+            },
+            {
+              "hex": "#403630",
+              "oklab_l": 0.3416,
+              "share": 0.0305
+            },
+            {
+              "hex": "#403d31",
+              "oklab_l": 0.3592,
+              "share": 0.0375
+            },
+            {
+              "hex": "#40403d",
+              "oklab_l": 0.3705,
+              "share": 0.0082
+            },
+            {
+              "hex": "#474739",
+              "oklab_l": 0.3935,
+              "share": 0.0909
+            },
+            {
+              "hex": "#504e44",
+              "oklab_l": 0.4226,
+              "share": 0.045
+            },
+            {
+              "hex": "#63645e",
+              "oklab_l": 0.5004,
+              "share": 0.0085
+            },
+            {
+              "hex": "#999891",
+              "oklab_l": 0.6784,
+              "share": 0.002
+            },
+            {
+              "hex": "#e6dfd3",
+              "oklab_l": 0.9059,
+              "share": 0.0035
+            }
+          ]
+        },
+        {
+          "family": "red",
+          "shades": [
+            {
+              "hex": "#180000",
+              "oklab_l": 0.1313,
+              "share": 0.0016
+            },
+            {
+              "hex": "#2e0d15",
+              "oklab_l": 0.2168,
+              "share": 0.0151
+            },
+            {
+              "hex": "#42131e",
+              "oklab_l": 0.2674,
+              "share": 0.0123
+            },
+            {
+              "hex": "#571722",
+              "oklab_l": 0.3138,
+              "share": 0.0419
+            },
+            {
+              "hex": "#6a242d",
+              "oklab_l": 0.3686,
+              "share": 0.007
+            },
+            {
+              "hex": "#752d33",
+              "oklab_l": 0.4017,
+              "share": 0.0099
+            },
+            {
+              "hex": "#7d2930",
+              "oklab_l": 0.4092,
+              "share": 0.0487
+            },
+            {
+              "hex": "#97433e",
+              "oklab_l": 0.4916,
+              "share": 0.0033
+            }
+          ]
+        },
+        {
+          "family": "orange",
+          "shades": [
+            {
+              "hex": "#483027",
+              "oklab_l": 0.335,
+              "share": 0.0076
+            },
+            {
+              "hex": "#583a2a",
+              "oklab_l": 0.3791,
+              "share": 0.0083
+            },
+            {
+              "hex": "#514334",
+              "oklab_l": 0.393,
+              "share": 0.0107
+            },
+            {
+              "hex": "#6b4c3a",
+              "oklab_l": 0.4454,
+              "share": 0.0044
+            },
+            {
+              "hex": "#a52416",
+              "oklab_l": 0.473,
+              "share": 0.0005
+            },
+            {
+              "hex": "#845b3e",
+              "oklab_l": 0.5081,
+              "share": 0.008
+            },
+            {
+              "hex": "#9e6c5b",
+              "oklab_l": 0.5791,
+              "share": 0.0053
+            },
+            {
+              "hex": "#d24b39",
+              "oklab_l": 0.5952,
+              "share": 0.001
+            },
+            {
+              "hex": "#ab7958",
+              "oklab_l": 0.6188,
+              "share": 0.0064
+            },
+            {
+              "hex": "#ca684b",
+              "oklab_l": 0.6261,
+              "share": 0.0014
+            },
+            {
+              "hex": "#c08971",
+              "oklab_l": 0.6783,
+              "share": 0.0083
+            },
+            {
+              "hex": "#f49365",
+              "oklab_l": 0.7552,
+              "share": 0.0006
+            },
+            {
+              "hex": "#deb18e",
+              "oklab_l": 0.7923,
+              "share": 0.0172
+            }
+          ]
+        },
+        {
+          "family": "yellow",
+          "shades": [
+            {
+              "hex": "#180d00",
+              "oklab_l": 0.1703,
+              "share": 0.0055
+            },
+            {
+              "hex": "#5d5744",
+              "oklab_l": 0.4569,
+              "share": 0.0205
+            },
+            {
+              "hex": "#675835",
+              "oklab_l": 0.4664,
+              "share": 0.0054
+            },
+            {
+              "hex": "#757160",
+              "oklab_l": 0.5472,
+              "share": 0.0124
+            },
+            {
+              "hex": "#f2b963",
+              "oklab_l": 0.8209,
+              "share": 0.0006
+            }
+          ]
+        },
+        {
+          "family": "magenta",
+          "shades": [
+            {
+              "hex": "#659ba4",
+              "oklab_l": 0.6551,
+              "share": 0.0006
+            }
+          ]
+        }
+      ],
+      "outline": {
+        "darkest": "#060201",
+        "near_black_pixels": 4657,
+        "share": 0.24
+      }
+    },
+    {
+      "image": "2.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha": true,
+      "bbox": [
+        5,
+        10,
+        251,
+        251
+      ],
+      "footprint": [
+        246,
+        241
+      ],
+      "grid_pitch": 1,
+      "grid_pitch_confidence": 0.759,
+      "native_pixel_size": [
+        246,
+        241
+      ],
+      "visible_rgba_colors": 55,
+      "clusters": [
+        {
+          "hex": "#4d4d51",
+          "count": 3063,
+          "share": 0.0781,
+          "family": "neutral",
+          "oklab_l": 0.4217
+        },
+        {
+          "hex": "#323334",
+          "count": 2957,
+          "share": 0.0754,
+          "family": "neutral",
+          "oklab_l": 0.3205
+        },
+        {
+          "hex": "#63645e",
+          "count": 2793,
+          "share": 0.0712,
+          "family": "neutral",
+          "oklab_l": 0.5004
+        },
+        {
+          "hex": "#a8a59a",
+          "count": 2688,
+          "share": 0.0685,
+          "family": "neutral",
+          "oklab_l": 0.7212
+        },
+        {
+          "hex": "#1d1d1d",
+          "count": 2559,
+          "share": 0.0652,
+          "family": "neutral",
+          "oklab_l": 0.2308
+        },
+        {
+          "hex": "#252526",
+          "count": 2218,
+          "share": 0.0565,
+          "family": "neutral",
+          "oklab_l": 0.2649
+        },
+        {
+          "hex": "#b4afa3",
+          "count": 2081,
+          "share": 0.0531,
+          "family": "neutral",
+          "oklab_l": 0.7547
+        },
+        {
+          "hex": "#666769",
+          "count": 1637,
+          "share": 0.0417,
+          "family": "neutral",
+          "oklab_l": 0.5136
+        },
+        {
+          "hex": "#707270",
+          "count": 1589,
+          "share": 0.0405,
+          "family": "neutral",
+          "oklab_l": 0.5497
+        },
+        {
+          "hex": "#787e83",
+          "count": 1534,
+          "share": 0.0391,
+          "family": "neutral",
+          "oklab_l": 0.5897
+        },
+        {
+          "hex": "#2a2b30",
+          "count": 1188,
+          "share": 0.0303,
+          "family": "neutral",
+          "oklab_l": 0.2901
+        },
+        {
+          "hex": "#5c5d5f",
+          "count": 1036,
+          "share": 0.0264,
+          "family": "neutral",
+          "oklab_l": 0.4781
+        },
+        {
+          "hex": "#565653",
+          "count": 965,
+          "share": 0.0246,
+          "family": "neutral",
+          "oklab_l": 0.4522
+        },
+        {
+          "hex": "#858d93",
+          "count": 946,
+          "share": 0.0241,
+          "family": "neutral",
+          "oklab_l": 0.6388
+        },
+        {
+          "hex": "#403630",
+          "count": 862,
+          "share": 0.022,
+          "family": "neutral",
+          "oklab_l": 0.3416
+        },
+        {
+          "hex": "#6b737e",
+          "count": 855,
+          "share": 0.0218,
+          "family": "neutral",
+          "oklab_l": 0.5525
+        },
+        {
+          "hex": "#15161a",
+          "count": 841,
+          "share": 0.0214,
+          "family": "neutral",
+          "oklab_l": 0.2009
+        },
+        {
+          "hex": "#999891",
+          "count": 795,
+          "share": 0.0203,
+          "family": "neutral",
+          "oklab_l": 0.6784
+        },
+        {
+          "hex": "#b4bcbc",
+          "count": 791,
+          "share": 0.0202,
+          "family": "neutral",
+          "oklab_l": 0.7889
+        },
+        {
+          "hex": "#40403d",
+          "count": 771,
+          "share": 0.0197,
+          "family": "neutral",
+          "oklab_l": 0.3705
+        },
+        {
+          "hex": "#8a8a86",
+          "count": 676,
+          "share": 0.0172,
+          "family": "neutral",
+          "oklab_l": 0.6322
+        },
+        {
+          "hex": "#4f5d6d",
+          "count": 674,
+          "share": 0.0172,
+          "family": "magenta",
+          "oklab_l": 0.4726
+        },
+        {
+          "hex": "#2f3744",
+          "count": 671,
+          "share": 0.0171,
+          "family": "magenta",
+          "oklab_l": 0.3348
+        },
+        {
+          "hex": "#8ba2b8",
+          "count": 576,
+          "share": 0.0147,
+          "family": "magenta",
+          "oklab_l": 0.702
+        },
+        {
+          "hex": "#372b25",
+          "count": 559,
+          "share": 0.0143,
+          "family": "neutral",
+          "oklab_l": 0.3007
+        },
+        {
+          "hex": "#43464f",
+          "count": 559,
+          "share": 0.0143,
+          "family": "neutral",
+          "oklab_l": 0.3948
+        },
+        {
+          "hex": "#22222a",
+          "count": 553,
+          "share": 0.0141,
+          "family": "neutral",
+          "oklab_l": 0.2554
+        },
+        {
+          "hex": "#7a3c37",
+          "count": 469,
+          "share": 0.012,
+          "family": "red",
+          "oklab_l": 0.4345
+        },
+        {
+          "hex": "#b43f4a",
+          "count": 461,
+          "share": 0.0118,
+          "family": "red",
+          "oklab_l": 0.5349
+        },
+        {
+          "hex": "#e3e6e3",
+          "count": 339,
+          "share": 0.0086,
+          "family": "neutral",
+          "oklab_l": 0.9218
+        },
+        {
+          "hex": "#33445e",
+          "count": 320,
+          "share": 0.0082,
+          "family": "magenta",
+          "oklab_l": 0.3838
+        },
+        {
+          "hex": "#552f2c",
+          "count": 306,
+          "share": 0.0078,
+          "family": "red",
+          "oklab_l": 0.3526
+        },
+        {
+          "hex": "#60dbed",
+          "count": 149,
+          "share": 0.0038,
+          "family": "magenta",
+          "oklab_l": 0.8287
+        },
+        {
+          "hex": "#3baec2",
+          "count": 126,
+          "share": 0.0032,
+          "family": "magenta",
+          "oklab_l": 0.6954
+        },
+        {
+          "hex": "#409a5c",
+          "count": 104,
+          "share": 0.0027,
+          "family": "green",
+          "oklab_l": 0.6156
+        },
+        {
+          "hex": "#4082a2",
+          "count": 85,
+          "share": 0.0022,
+          "family": "magenta",
+          "oklab_l": 0.5768
+        },
+        {
+          "hex": "#d77461",
+          "count": 62,
+          "share": 0.0016,
+          "family": "orange",
+          "oklab_l": 0.6666
+        },
+        {
+          "hex": "#eb5ccc",
+          "count": 57,
+          "share": 0.0015,
+          "family": "red",
+          "oklab_l": 0.695
+        },
+        {
+          "hex": "#cea76d",
+          "count": 54,
+          "share": 0.0014,
+          "family": "yellow",
+          "oklab_l": 0.7507
+        },
+        {
+          "hex": "#a94eac",
+          "count": 46,
+          "share": 0.0012,
+          "family": "magenta",
+          "oklab_l": 0.5736
+        },
+        {
+          "hex": "#533a64",
+          "count": 40,
+          "share": 0.001,
+          "family": "magenta",
+          "oklab_l": 0.3948
+        },
+        {
+          "hex": "#e03589",
+          "count": 29,
+          "share": 0.0007,
+          "family": "red",
+          "oklab_l": 0.6153
+        },
+        {
+          "hex": "#d3daa5",
+          "count": 29,
+          "share": 0.0007,
+          "family": "yellow",
+          "oklab_l": 0.8698
+        },
+        {
+          "hex": "#6e4eac",
+          "count": 25,
+          "share": 0.0006,
+          "family": "magenta",
+          "oklab_l": 0.5041
+        },
+        {
+          "hex": "#90db7e",
+          "count": 25,
+          "share": 0.0006,
+          "family": "green",
+          "oklab_l": 0.8204
+        },
+        {
+          "hex": "#d7b9f1",
+          "count": 23,
+          "share": 0.0006,
+          "family": "magenta",
+          "oklab_l": 0.8299
+        },
+        {
+          "hex": "#e38dcc",
+          "count": 22,
+          "share": 0.0006,
+          "family": "red",
+          "oklab_l": 0.7518
+        },
+        {
+          "hex": "#ce5be4",
+          "count": 14,
+          "share": 0.0004,
+          "family": "magenta",
+          "oklab_l": 0.6675
+        }
+      ],
+      "ramps": [
+        {
+          "family": "neutral",
+          "shades": [
+            {
+              "hex": "#15161a",
+              "oklab_l": 0.2009,
+              "share": 0.0214
+            },
+            {
+              "hex": "#1d1d1d",
+              "oklab_l": 0.2308,
+              "share": 0.0652
+            },
+            {
+              "hex": "#22222a",
+              "oklab_l": 0.2554,
+              "share": 0.0141
+            },
+            {
+              "hex": "#252526",
+              "oklab_l": 0.2649,
+              "share": 0.0565
+            },
+            {
+              "hex": "#2a2b30",
+              "oklab_l": 0.2901,
+              "share": 0.0303
+            },
+            {
+              "hex": "#372b25",
+              "oklab_l": 0.3007,
+              "share": 0.0143
+            },
+            {
+              "hex": "#323334",
+              "oklab_l": 0.3205,
+              "share": 0.0754
+            },
+            {
+              "hex": "#403630",
+              "oklab_l": 0.3416,
+              "share": 0.022
+            },
+            {
+              "hex": "#40403d",
+              "oklab_l": 0.3705,
+              "share": 0.0197
+            },
+            {
+              "hex": "#43464f",
+              "oklab_l": 0.3948,
+              "share": 0.0143
+            },
+            {
+              "hex": "#4d4d51",
+              "oklab_l": 0.4217,
+              "share": 0.0781
+            },
+            {
+              "hex": "#565653",
+              "oklab_l": 0.4522,
+              "share": 0.0246
+            },
+            {
+              "hex": "#5c5d5f",
+              "oklab_l": 0.4781,
+              "share": 0.0264
+            },
+            {
+              "hex": "#63645e",
+              "oklab_l": 0.5004,
+              "share": 0.0712
+            },
+            {
+              "hex": "#666769",
+              "oklab_l": 0.5136,
+              "share": 0.0417
+            },
+            {
+              "hex": "#707270",
+              "oklab_l": 0.5497,
+              "share": 0.0405
+            },
+            {
+              "hex": "#6b737e",
+              "oklab_l": 0.5525,
+              "share": 0.0218
+            },
+            {
+              "hex": "#787e83",
+              "oklab_l": 0.5897,
+              "share": 0.0391
+            },
+            {
+              "hex": "#8a8a86",
+              "oklab_l": 0.6322,
+              "share": 0.0172
+            },
+            {
+              "hex": "#858d93",
+              "oklab_l": 0.6388,
+              "share": 0.0241
+            },
+            {
+              "hex": "#999891",
+              "oklab_l": 0.6784,
+              "share": 0.0203
+            },
+            {
+              "hex": "#a8a59a",
+              "oklab_l": 0.7212,
+              "share": 0.0685
+            },
+            {
+              "hex": "#b4afa3",
+              "oklab_l": 0.7547,
+              "share": 0.0531
+            },
+            {
+              "hex": "#b4bcbc",
+              "oklab_l": 0.7889,
+              "share": 0.0202
+            },
+            {
+              "hex": "#e3e6e3",
+              "oklab_l": 0.9218,
+              "share": 0.0086
+            }
+          ]
+        },
+        {
+          "family": "magenta",
+          "shades": [
+            {
+              "hex": "#2f3744",
+              "oklab_l": 0.3348,
+              "share": 0.0171
+            },
+            {
+              "hex": "#33445e",
+              "oklab_l": 0.3838,
+              "share": 0.0082
+            },
+            {
+              "hex": "#533a64",
+              "oklab_l": 0.3948,
+              "share": 0.001
+            },
+            {
+              "hex": "#4f5d6d",
+              "oklab_l": 0.4726,
+              "share": 0.0172
+            },
+            {
+              "hex": "#6e4eac",
+              "oklab_l": 0.5041,
+              "share": 0.0006
+            },
+            {
+              "hex": "#a94eac",
+              "oklab_l": 0.5736,
+              "share": 0.0012
+            },
+            {
+              "hex": "#4082a2",
+              "oklab_l": 0.5768,
+              "share": 0.0022
+            },
+            {
+              "hex": "#ce5be4",
+              "oklab_l": 0.6675,
+              "share": 0.0004
+            },
+            {
+              "hex": "#3baec2",
+              "oklab_l": 0.6954,
+              "share": 0.0032
+            },
+            {
+              "hex": "#8ba2b8",
+              "oklab_l": 0.702,
+              "share": 0.0147
+            },
+            {
+              "hex": "#60dbed",
+              "oklab_l": 0.8287,
+              "share": 0.0038
+            },
+            {
+              "hex": "#d7b9f1",
+              "oklab_l": 0.8299,
+              "share": 0.0006
+            }
+          ]
+        },
+        {
+          "family": "red",
+          "shades": [
+            {
+              "hex": "#552f2c",
+              "oklab_l": 0.3526,
+              "share": 0.0078
+            },
+            {
+              "hex": "#7a3c37",
+              "oklab_l": 0.4345,
+              "share": 0.012
+            },
+            {
+              "hex": "#b43f4a",
+              "oklab_l": 0.5349,
+              "share": 0.0118
+            },
+            {
+              "hex": "#e03589",
+              "oklab_l": 0.6153,
+              "share": 0.0007
+            },
+            {
+              "hex": "#eb5ccc",
+              "oklab_l": 0.695,
+              "share": 0.0015
+            },
+            {
+              "hex": "#e38dcc",
+              "oklab_l": 0.7518,
+              "share": 0.0006
+            }
+          ]
+        },
+        {
+          "family": "green",
+          "shades": [
+            {
+              "hex": "#409a5c",
+              "oklab_l": 0.6156,
+              "share": 0.0027
+            },
+            {
+              "hex": "#90db7e",
+              "oklab_l": 0.8204,
+              "share": 0.0006
+            }
+          ]
+        },
+        {
+          "family": "yellow",
+          "shades": [
+            {
+              "hex": "#cea76d",
+              "oklab_l": 0.7507,
+              "share": 0.0014
+            },
+            {
+              "hex": "#d3daa5",
+              "oklab_l": 0.8698,
+              "share": 0.0007
+            }
+          ]
+        },
+        {
+          "family": "orange",
+          "shades": [
+            {
+              "hex": "#d77461",
+              "oklab_l": 0.6666,
+              "share": 0.0016
+            }
+          ]
+        }
+      ],
+      "outline": {
+        "darkest": "#15161a",
+        "near_black_pixels": 0,
+        "share": 0.0
+      }
+    },
+    {
+      "image": "3.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_values": [
+        0,
+        255
+      ],
+      "binary_alpha": true,
+      "bbox": [
+        30,
+        3,
+        227,
+        243
+      ],
+      "footprint": [
+        197,
+        240
+      ],
+      "grid_pitch": 1,
+      "grid_pitch_confidence": 0.753,
+      "native_pixel_size": [
+        197,
+        240
+      ],
+      "visible_rgba_colors": 52,
+      "clusters": [
+        {
+          "hex": "#4d4c49",
+          "count": 4168,
+          "share": 0.1227,
+          "family": "neutral",
+          "oklab_l": 0.4165
+        },
+        {
+          "hex": "#191512",
+          "count": 3193,
+          "share": 0.094,
+          "family": "neutral",
+          "oklab_l": 0.1994
+        },
+        {
+          "hex": "#40403d",
+          "count": 2620,
+          "share": 0.0771,
+          "family": "neutral",
+          "oklab_l": 0.3705
+        },
+        {
+          "hex": "#7a776c",
+          "count": 2219,
+          "share": 0.0653,
+          "family": "neutral",
+          "oklab_l": 0.5686
+        },
+        {
+          "hex": "#111210",
+          "count": 1784,
+          "share": 0.0525,
+          "family": "neutral",
+          "oklab_l": 0.1802
+        },
+        {
+          "hex": "#56564f",
+          "count": 1651,
+          "share": 0.0486,
+          "family": "neutral",
+          "oklab_l": 0.4509
+        },
+        {
+          "hex": "#63645e",
+          "count": 1511,
+          "share": 0.0445,
+          "family": "neutral",
+          "oklab_l": 0.5004
+        },
+        {
+          "hex": "#8a8780",
+          "count": 1490,
+          "share": 0.0439,
+          "family": "neutral",
+          "oklab_l": 0.6239
+        },
+        {
+          "hex": "#180d00",
+          "count": 1246,
+          "share": 0.0367,
+          "family": "yellow",
+          "oklab_l": 0.1703
+        },
+        {
+          "hex": "#412822",
+          "count": 1237,
+          "share": 0.0364,
+          "family": "orange",
+          "oklab_l": 0.3062
+        },
+        {
+          "hex": "#1d1d1d",
+          "count": 1228,
+          "share": 0.0362,
+          "family": "neutral",
+          "oklab_l": 0.2308
+        },
+        {
+          "hex": "#343432",
+          "count": 1086,
+          "share": 0.032,
+          "family": "neutral",
+          "oklab_l": 0.3243
+        },
+        {
+          "hex": "#707270",
+          "count": 779,
+          "share": 0.0229,
+          "family": "neutral",
+          "oklab_l": 0.5497
+        },
+        {
+          "hex": "#403630",
+          "count": 734,
+          "share": 0.0216,
+          "family": "neutral",
+          "oklab_l": 0.3416
+        },
+        {
+          "hex": "#2a2b30",
+          "count": 672,
+          "share": 0.0198,
+          "family": "neutral",
+          "oklab_l": 0.2901
+        },
+        {
+          "hex": "#523e33",
+          "count": 670,
+          "share": 0.0197,
+          "family": "orange",
+          "oklab_l": 0.3824
+        },
+        {
+          "hex": "#28211c",
+          "count": 608,
+          "share": 0.0179,
+          "family": "neutral",
+          "oklab_l": 0.254
+        },
+        {
+          "hex": "#282923",
+          "count": 579,
+          "share": 0.017,
+          "family": "neutral",
+          "oklab_l": 0.2778
+        },
+        {
+          "hex": "#999891",
+          "count": 571,
+          "share": 0.0168,
+          "family": "neutral",
+          "oklab_l": 0.6784
+        },
+        {
+          "hex": "#211613",
+          "count": 568,
+          "share": 0.0167,
+          "family": "neutral",
+          "oklab_l": 0.2133
+        },
+        {
+          "hex": "#4b342a",
+          "count": 556,
+          "share": 0.0164,
+          "family": "orange",
+          "oklab_l": 0.3487
+        },
+        {
+          "hex": "#5d4e45",
+          "count": 528,
+          "share": 0.0155,
+          "family": "neutral",
+          "oklab_l": 0.4363
+        },
+        {
+          "hex": "#665242",
+          "count": 447,
+          "share": 0.0132,
+          "family": "orange",
+          "oklab_l": 0.4545
+        },
+        {
+          "hex": "#a8a59a",
+          "count": 442,
+          "share": 0.013,
+          "family": "neutral",
+          "oklab_l": 0.7212
+        },
+        {
+          "hex": "#795543",
+          "count": 436,
+          "share": 0.0128,
+          "family": "orange",
+          "oklab_l": 0.4834
+        },
+        {
+          "hex": "#7f382e",
+          "count": 431,
+          "share": 0.0127,
+          "family": "red",
+          "oklab_l": 0.4338
+        },
+        {
+          "hex": "#252526",
+          "count": 402,
+          "share": 0.0118,
+          "family": "neutral",
+          "oklab_l": 0.2649
+        },
+        {
+          "hex": "#7b6350",
+          "count": 395,
+          "share": 0.0116,
+          "family": "orange",
+          "oklab_l": 0.5182
+        },
+        {
+          "hex": "#321e14",
+          "count": 377,
+          "share": 0.0111,
+          "family": "orange",
+          "oklab_l": 0.2581
+        },
+        {
+          "hex": "#644536",
+          "count": 365,
+          "share": 0.0107,
+          "family": "orange",
+          "oklab_l": 0.4209
+        },
+        {
+          "hex": "#622e26",
+          "count": 230,
+          "share": 0.0068,
+          "family": "orange",
+          "oklab_l": 0.3693
+        },
+        {
+          "hex": "#f3b06a",
+          "count": 157,
+          "share": 0.0046,
+          "family": "orange",
+          "oklab_l": 0.806
+        },
+        {
+          "hex": "#bbbbb2",
+          "count": 116,
+          "share": 0.0034,
+          "family": "neutral",
+          "oklab_l": 0.7895
+        },
+        {
+          "hex": "#a15e45",
+          "count": 86,
+          "share": 0.0025,
+          "family": "orange",
+          "oklab_l": 0.5523
+        },
+        {
+          "hex": "#5f849c",
+          "count": 85,
+          "share": 0.0025,
+          "family": "magenta",
+          "oklab_l": 0.5948
+        },
+        {
+          "hex": "#bb8755",
+          "count": 83,
+          "share": 0.0024,
+          "family": "orange",
+          "oklab_l": 0.6637
+        },
+        {
+          "hex": "#475274",
+          "count": 54,
+          "share": 0.0016,
+          "family": "magenta",
+          "oklab_l": 0.4437
+        },
+        {
+          "hex": "#6fb9d7",
+          "count": 53,
+          "share": 0.0016,
+          "family": "magenta",
+          "oklab_l": 0.7486
+        },
+        {
+          "hex": "#c1a575",
+          "count": 32,
+          "share": 0.0009,
+          "family": "yellow",
+          "oklab_l": 0.7353
+        },
+        {
+          "hex": "#d27062",
+          "count": 14,
+          "share": 0.0004,
+          "family": "red",
+          "oklab_l": 0.6538
+        },
+        {
+          "hex": "#ea6dd1",
+          "count": 10,
+          "share": 0.0003,
+          "family": "red",
+          "oklab_l": 0.7161
+        },
+        {
+          "hex": "#a8cb92",
+          "count": 10,
+          "share": 0.0003,
+          "family": "green",
+          "oklab_l": 0.802
+        },
+        {
+          "hex": "#6d3e7a",
+          "count": 9,
+          "share": 0.0003,
+          "family": "magenta",
+          "oklab_l": 0.4456
+        },
+        {
+          "hex": "#9a3353",
+          "count": 9,
+          "share": 0.0003,
+          "family": "red",
+          "oklab_l": 0.48
+        },
+        {
+          "hex": "#b855c0",
+          "count": 9,
+          "share": 0.0003,
+          "family": "magenta",
+          "oklab_l": 0.6127
+        },
+        {
+          "hex": "#985da5",
+          "count": 7,
+          "share": 0.0002,
+          "family": "magenta",
+          "oklab_l": 0.5712
+        },
+        {
+          "hex": "#000000",
+          "count": 2,
+          "share": 0.0001,
+          "family": "neutral",
+          "oklab_l": 0.0
+        },
+        {
+          "hex": "#f87195",
+          "count": 2,
+          "share": 0.0001,
+          "family": "red",
+          "oklab_l": 0.7191
+        }
+      ],
+      "ramps": [
+        {
+          "family": "neutral",
+          "shades": [
+            {
+              "hex": "#000000",
+              "oklab_l": 0.0,
+              "share": 0.0001
+            },
+            {
+              "hex": "#111210",
+              "oklab_l": 0.1802,
+              "share": 0.0525
+            },
+            {
+              "hex": "#191512",
+              "oklab_l": 0.1994,
+              "share": 0.094
+            },
+            {
+              "hex": "#211613",
+              "oklab_l": 0.2133,
+              "share": 0.0167
+            },
+            {
+              "hex": "#1d1d1d",
+              "oklab_l": 0.2308,
+              "share": 0.0362
+            },
+            {
+              "hex": "#28211c",
+              "oklab_l": 0.254,
+              "share": 0.0179
+            },
+            {
+              "hex": "#252526",
+              "oklab_l": 0.2649,
+              "share": 0.0118
+            },
+            {
+              "hex": "#282923",
+              "oklab_l": 0.2778,
+              "share": 0.017
+            },
+            {
+              "hex": "#2a2b30",
+              "oklab_l": 0.2901,
+              "share": 0.0198
+            },
+            {
+              "hex": "#343432",
+              "oklab_l": 0.3243,
+              "share": 0.032
+            },
+            {
+              "hex": "#403630",
+              "oklab_l": 0.3416,
+              "share": 0.0216
+            },
+            {
+              "hex": "#40403d",
+              "oklab_l": 0.3705,
+              "share": 0.0771
+            },
+            {
+              "hex": "#4d4c49",
+              "oklab_l": 0.4165,
+              "share": 0.1227
+            },
+            {
+              "hex": "#5d4e45",
+              "oklab_l": 0.4363,
+              "share": 0.0155
+            },
+            {
+              "hex": "#56564f",
+              "oklab_l": 0.4509,
+              "share": 0.0486
+            },
+            {
+              "hex": "#63645e",
+              "oklab_l": 0.5004,
+              "share": 0.0445
+            },
+            {
+              "hex": "#707270",
+              "oklab_l": 0.5497,
+              "share": 0.0229
+            },
+            {
+              "hex": "#7a776c",
+              "oklab_l": 0.5686,
+              "share": 0.0653
+            },
+            {
+              "hex": "#8a8780",
+              "oklab_l": 0.6239,
+              "share": 0.0439
+            },
+            {
+              "hex": "#999891",
+              "oklab_l": 0.6784,
+              "share": 0.0168
+            },
+            {
+              "hex": "#a8a59a",
+              "oklab_l": 0.7212,
+              "share": 0.013
+            },
+            {
+              "hex": "#bbbbb2",
+              "oklab_l": 0.7895,
+              "share": 0.0034
+            }
+          ]
+        },
+        {
+          "family": "orange",
+          "shades": [
+            {
+              "hex": "#321e14",
+              "oklab_l": 0.2581,
+              "share": 0.0111
+            },
+            {
+              "hex": "#412822",
+              "oklab_l": 0.3062,
+              "share": 0.0364
+            },
+            {
+              "hex": "#4b342a",
+              "oklab_l": 0.3487,
+              "share": 0.0164
+            },
+            {
+              "hex": "#622e26",
+              "oklab_l": 0.3693,
+              "share": 0.0068
+            },
+            {
+              "hex": "#523e33",
+              "oklab_l": 0.3824,
+              "share": 0.0197
+            },
+            {
+              "hex": "#644536",
+              "oklab_l": 0.4209,
+              "share": 0.0107
+            },
+            {
+              "hex": "#665242",
+              "oklab_l": 0.4545,
+              "share": 0.0132
+            },
+            {
+              "hex": "#795543",
+              "oklab_l": 0.4834,
+              "share": 0.0128
+            },
+            {
+              "hex": "#7b6350",
+              "oklab_l": 0.5182,
+              "share": 0.0116
+            },
+            {
+              "hex": "#a15e45",
+              "oklab_l": 0.5523,
+              "share": 0.0025
+            },
+            {
+              "hex": "#bb8755",
+              "oklab_l": 0.6637,
+              "share": 0.0024
+            },
+            {
+              "hex": "#f3b06a",
+              "oklab_l": 0.806,
+              "share": 0.0046
+            }
+          ]
+        },
+        {
+          "family": "yellow",
+          "shades": [
+            {
+              "hex": "#180d00",
+              "oklab_l": 0.1703,
+              "share": 0.0367
+            },
+            {
+              "hex": "#c1a575",
+              "oklab_l": 0.7353,
+              "share": 0.0009
+            }
+          ]
+        },
+        {
+          "family": "red",
+          "shades": [
+            {
+              "hex": "#7f382e",
+              "oklab_l": 0.4338,
+              "share": 0.0127
+            },
+            {
+              "hex": "#9a3353",
+              "oklab_l": 0.48,
+              "share": 0.0003
+            },
+            {
+              "hex": "#d27062",
+              "oklab_l": 0.6538,
+              "share": 0.0004
+            },
+            {
+              "hex": "#ea6dd1",
+              "oklab_l": 0.7161,
+              "share": 0.0003
+            },
+            {
+              "hex": "#f87195",
+              "oklab_l": 0.7191,
+              "share": 0.0001
+            }
+          ]
+        },
+        {
+          "family": "magenta",
+          "shades": [
+            {
+              "hex": "#475274",
+              "oklab_l": 0.4437,
+              "share": 0.0016
+            },
+            {
+              "hex": "#6d3e7a",
+              "oklab_l": 0.4456,
+              "share": 0.0003
+            },
+            {
+              "hex": "#985da5",
+              "oklab_l": 0.5712,
+              "share": 0.0002
+            },
+            {
+              "hex": "#5f849c",
+              "oklab_l": 0.5948,
+              "share": 0.0025
+            },
+            {
+              "hex": "#b855c0",
+              "oklab_l": 0.6127,
+              "share": 0.0003
+            },
+            {
+              "hex": "#6fb9d7",
+              "oklab_l": 0.7486,
+              "share": 0.0016
+            }
+          ]
+        },
+        {
+          "family": "green",
+          "shades": [
+            {
+              "hex": "#a8cb92",
+              "oklab_l": 0.802,
+              "share": 0.0003
+            }
+          ]
+        }
+      ],
+      "outline": {
+        "darkest": "#000000",
+        "near_black_pixels": 1786,
+        "share": 0.0526
+      }
+    }
+  ]
+}

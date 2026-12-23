@@ -40,6 +40,8 @@ Pick the method that fits the task and the tools available in this host. All of 
 
 **Final game art is hand-authored.** Place every pixel in a grid source with a planned palette, then use the tools to render, assemble and check it. Shape generators and filters produce programmer art; reserve them for prototypes. Follow [hand-authoring.md](references/hand-authoring.md) for the workflow, the quality bar, tile anatomy, characters, portraits and icons.
 
+**Style-matched generation (this fork's default for new assets).** When the user wants sprites in the style of existing reference art, run `scripts/style_extract.py` to extract a style profile (palette, shade ramps, outline rule, native pixel size) from the references, have the model author sprite source on the grid (for 128–256 px scenes, a drawing script built on `scripts/pixelforge.py` with OKLCH ramps, isometric helpers and procedural detail passes), then run `scripts/generate_set.py` to render, pixelize onto the target grid and palette, and inspect the result. Review text previews with `scripts/ascii_preview.py` when the host model cannot view images, and repeat the author → render → inspect loop until it passes. See [references/code-generation.md](references/code-generation.md) for the full route.
+
 - **Hand-authored grid sources** — sprites, tiles, portraits and icons, one character per pixel, rendered with `scripts/pixel_art.py render`. Other tools take one frame as `set.json#frame`. Character variants can share one grid with swapped palettes and parts.
 - **Tile assembly** — build scenes from a hand-drawn tileset on a grid with `scripts/tilemap.py`: legends, side-view or mask autotiling, parallax layers, and props seated into the ground. See [environments.md](references/environments.md#assemble-hand-made-tilesets).
 - **Character generator** — compact 16×16 humans in 4 or 8 directions. Copy a [character recipe](assets/examples/characters/researcher/recipe.json), set material colors and parts, and run `scripts/character.py`. See the [character workflow](references/sprites.md#generate-a-directional-character).
@@ -74,6 +76,10 @@ Requires Python 3.10+ and Pillow (`python -m pip install -r requirements.txt`). 
 | Apply image edits or composite masked patches | `python scripts/image_ops.py RECIPE.json --out DIR` |
 | Render imported frames or layered keyframes | `python scripts/animate.py RECIPE.json --out DIR [--scale 4]` |
 | Convert a PNG into an editable grid | `python scripts/pixel_art.py from-png IMAGE.png OUT.json` |
+| Extract a style profile from references | `python scripts/style_extract.py REF1.png REF2.png --out style.json [--max-colors 48] [--preview palette.png]` |
+| Render + pixelize + inspect an authored source | `python scripts/generate_set.py SOURCE.json --style style.json --out DIR [--block 1] [--scale 6]` |
+| Draw a 128–256 px asset in code (library, no CLI) | `import pixelforge` from a generator script; see `assets/generated/iso-block/generate_iso_building.py` (scene) and `assets/generated/hero-knight-hd/generate_knight.py` (character) |
+| Print a grid or PNG as text for review without vision | `python scripts/ascii_preview.py SOURCE.json\|IMAGE.png [--mode lum\|hue] [--step N] [--crop x0,y0,x1,y1]` |
 | Build a labeled contact sheet | `python scripts/pixel_art.py sheet A.png B.png ... --out SHEET.png [--scale 4]` |
 | Check size, colors, alpha, or zoom uniformity | `python scripts/pixel_art.py inspect IMAGE.png [--size W H] [--max-colors N] [--binary-alpha] [--palette FILE] [--scale N]` |
 
