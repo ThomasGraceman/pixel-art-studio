@@ -280,6 +280,10 @@ python skills/pixel-art-studio/scripts/ascii_preview.py output/NAME/pixelized/pi
 
 [生成示例](skills/pixel-art-studio/assets/generated)包含代码编写的源文件和写出它们的脚本：
 
+![Hero knight HD：160×160 像素骑士，钢甲、红色披风、鸢盾与竖立长剑](skills/pixel-art-studio/assets/generated/hero-knight-hd/preview.png)
+
+*Hero knight HD（160×160，调色板吸附后 28 色），用 `pixelforge.py` 以代码绘制，源文件为 [source.json](skills/pixel-art-studio/assets/generated/hero-knight-hd/source.json)。*
+
 | 示例 | 画布 | 编写色数 → 吸附后色数 | 结果 |
 |---|---|---|---|
 | [hero-knight](skills/pixel-art-studio/assets/generated/hero-knight) | 64×64 | 15 → 12 | 纯 Pillow 脚本；检查通过。整条流程的首次端到端验证。 |

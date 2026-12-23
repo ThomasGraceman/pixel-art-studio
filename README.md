@@ -280,10 +280,14 @@ python skills/pixel-art-studio/scripts/ascii_preview.py output/NAME/pixelized/pi
 
 The [generated examples](skills/pixel-art-studio/assets/generated) are code-authored sources and the scripts that write them:
 
+![Hero knight HD: a 160×160 pixel-art knight in steel armor with a red cape, a kite shield, and an upright sword](skills/pixel-art-studio/assets/generated/hero-knight-hd/preview.png)
+
+*Hero knight HD (160×160, 28 colors after palette snap), drawn in code with `pixelforge.py` and saved as [source.json](skills/pixel-art-studio/assets/generated/hero-knight-hd/source.json).*
+
 | Example | Canvas | Authored → snapped colors | Result |
 |---|---|---|---|
 | [hero-knight](skills/pixel-art-studio/assets/generated/hero-knight) | 64×64 | 15 → 12 | Plain Pillow script; inspect passes. First end-to-end test of the pipeline. |
-| [hero-knight-hd](skills/pixel-art-studio/assets/generated/hero-knight-hd) | 160×160 | 35 → 28 | Built on `pixelforge`; inspect passes. 13,463 visible pixels (14.9× the 64 px knight); near-black share 17.8 % (was 43.9 %); top-3 flat-color share 42.4 % (was 60.5 %). |
+| [hero-knight-hd](skills/pixel-art-studio/assets/generated/hero-knight-hd) | 160×160 | 35 → 28 | Built on `pixelforge`; inspect passes (preview above). 13,463 visible pixels (14.9× the 64 px knight); near-black share 17.8 % (was 43.9 %); top-3 flat-color share 42.4 % (was 60.5 %). |
 | [iso-block](skills/pixel-art-studio/assets/generated/iso-block) | 256×256 | 63 → 47 | Isometric building built on `pixelforge`; inspect passes. Top-3 flat-color share 32.7 % (was 46.1 % in round 2). |
 
 The [measurements](measurements) folder holds the style profile from the three 256×256 references (`style.json`: pitch 1, binary alpha, 52–58 visible colors each, 48 palette clusters each), the palette preview and the comparison sheets used to judge density and color against the references. The reference images themselves are not in the repository.
