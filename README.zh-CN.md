@@ -33,6 +33,7 @@
 - [安装](#安装)
 - [使用](#使用)
 - [手绘像素](#手绘像素)
+- [风格匹配生成](#风格匹配生成)
 - [制作 UI 套件](#制作-ui-套件)
 - [生成角色](#生成角色)
 - [地图、图像编辑与动画](#地图图像编辑与动画)
@@ -238,6 +239,47 @@ python skills/pixel-art-studio/scripts/tilemap.py skills/pixel-art-studio/assets
 
 ![小镇里的 RPG 对话](skills/pixel-art-studio/assets/examples/interface-kit/screens/dialogue.png)
 
+## 风格匹配生成
+
+本分支新增一条代码编写路线，用于制作与现有参考图风格一致的新素材。助手不再逐格手写所有像素，而是先测量参考图，再编写绘图脚本或网格源，最后循环执行渲染、像素化和检查。完整流程见 [code-generation.md](skills/pixel-art-studio/references/code-generation.md)，本次更新的说明见 [CHANGES.md](CHANGES.md)。
+
+```text
+参考图 → 风格档案 → 模型编写网格源 → 像素化 → 检查 → 改进
+```
+
+```bash
+python skills/pixel-art-studio/scripts/style_extract.py REF1.png REF2.png --out style.json --max-colors 48 --preview palette.png
+python skills/pixel-art-studio/scripts/generate_set.py SOURCE.json --style style.json --out output/NAME --block 1 --scale 6
+python skills/pixel-art-studio/scripts/ascii_preview.py output/NAME/pixelized/pixelized.png --mode lum --step 3
+```
+
+| 新增工具 | 作用 |
+|---|---|
+| `scripts/style_extract.py` | 从参考 PNG 提取风格档案：网格步距与原生像素尺寸、OKLab 调色板、明暗阶梯、描边色和二值透明度。 |
+| `scripts/pixelize.py` | 把图像对齐到目标网格和参考调色板：可选的去背色与分块多数降采样、OKLab 调色板吸附、去除孤立像素、二值透明度、可选描边。输出 PNG 和可编辑的网格 JSON。 |
+| `scripts/generate_set.py` | 一条命令完成渲染 → 像素化 → 检查，并把结果写入 `run.json`。检查通过时返回 0。 |
+| `scripts/pixelforge.py` | 代码绘制像素画的库：OKLCH 色相偏移阶梯、整数像素画布和 2:1 等距投影辅助。在生成脚本中导入使用，没有命令行入口。 |
+| `scripts/ascii_preview.py` | 把网格 JSON 或 PNG 打印成文本（亮度或色相模式，可指定采样步长与裁切区域），让无法读取图像的模型也能检查素材。 |
+
+### 生成的示例
+
+[生成示例](skills/pixel-art-studio/assets/generated)包含代码编写的源文件和写出它们的脚本：
+
+| 示例 | 画布 | 编写色数 → 吸附后色数 | 结果 |
+|---|---|---|---|
+| [hero-knight](skills/pixel-art-studio/assets/generated/hero-knight) | 64×64 | 15 → 12 | 纯 Pillow 脚本；检查通过。整条流程的首次端到端验证。 |
+| [hero-knight-hd](skills/pixel-art-studio/assets/generated/hero-knight-hd) | 160×160 | 35 → 28 | 基于 `pixelforge`；检查通过。可见像素 13,463 个（为 64 像素骑士的 14.9 倍）；近黑占比 17.8%（原为 43.9%）；前三大纯色占比 42.4%（原为 60.5%）。 |
+| [iso-block](skills/pixel-art-studio/assets/generated/iso-block) | 256×256 | 63 → 47 | 基于 `pixelforge` 的等距建筑；检查通过。前三大纯色占比 32.7%（第 2 轮为 46.1%）。 |
+
+[measurements](measurements) 文件夹保存了三张 256×256 参考图的风格档案（`style.json`：步距为 1、二值透明度、每张 52–58 种可见颜色、各 48 个调色板聚类），以及调色板预览和用于对比密度与配色的对照图。参考图本身不在仓库中。
+
+### 结果与限制
+
+- 三个示例都通过 `inspect`（二值透明度、颜色上限、网格整齐）。编写它们的模型无法读取图像，因此只用文本预览和颜色直方图进行检查，没有用眼睛判断外观。
+- 通过 `inspect` 不代表画面一定正确：调色板吸附可能把两种相近颜色合并为一种。请查看预览图。
+- 代码生成的线条比手绘更整齐，但也更规则。角色比建筑更难。请把输出当作需要目视检查的高质量草稿。
+- 128–256 像素的素材请用基于 `pixelforge.py` 的生成脚本。逐格手写的网格源适合 48–64 像素的精灵。
+
 ## 制作 UI 套件
 
 在仓库根目录运行，即可生成一套 RPG 界面（小镇 HUD、对话、背包与装备、战斗、商店、角色选择）：
@@ -343,6 +385,7 @@ Skill 遵循 Agent Skills 的[渐进式加载](https://agentskills.io/specificat
 ```text
 pixel-art-studio/
 ├── INSTALL.md                        写给助手的安装手册
+├── CHANGES.md                        风格匹配生成更新说明
 ├── .claude-plugin/marketplace.json   Claude Code 插件市场配置
 ├── skills/pixel-art-studio/          Skill 本体（安装这个文件夹）
 │   ├── SKILL.md                      入口：工作流程与命令
@@ -350,6 +393,7 @@ pixel-art-studio/
 │   ├── scripts/                      网格、瓦片拼接、UI、角色、地图、图像与动画工具
 │   │   └── pixellab.py               可选 PixelLab 客户端（其他工具不依赖它）
 │   ├── assets/examples/              示例源文件与渲染结果
+│   ├── assets/generated/             代码编写的示例源文件与生成脚本
 │   ├── assets/templates/             角色网格、交互预览模板与风格简报
 │   ├── assets/kenney/                精选 CC0 参考图块
 │   ├── agents/openai.yaml            Codex 展示信息
