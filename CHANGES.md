@@ -1,7 +1,16 @@
-# Changes in this update: style-matched, code-authored generation
+# Changes in this fork
 
-This document explains the uncommitted changes in this fork of Pixel Art Studio:
-what was added, why, how the new route works, and what it measured and produced.
+This document explains the changes in this fork of Pixel Art Studio: what was
+added, why, how it works, and what it measured and produced.
+
+- **Part 1** (below): the style-matched, code-authored generation route.
+- **Part 2** ([jump](#part-2-scene-production-framework-asset-to-godot-scene)):
+  the scene production framework that turns a description and references into a
+  generated, inspected and assembled Godot scene.
+
+---
+
+# Part 1: style-matched, code-authored generation
 
 ## Summary
 
@@ -117,3 +126,125 @@ visual result was therefore not judged by eye in that environment.
 - The style profile's source references (`1.png`, `2.png`, `3.png`) are not
   part of the repository, so `measurements/style.json` cannot be regenerated
   from the repo alone.
+
+---
+
+# Part 2: scene production framework (asset to Godot scene)
+
+Part 2 extends the asset generators into a full pipeline: a scene description
+and references become a plan, every asset is generated and inspected on its
+own, exported into a Godot 4.8 project, and the scenes are built, validated and
+captured inside the live editor through **Godot Editor MCP** project tools.
+
+What this part adds (about 10,100 lines of Python and GDScript, plus 11 skill files):
+
+1. **Plan** - `framework.cli decompose` picks an archetype, reads the reference
+   images (3x3 luminance grid, focal cells), writes `scene_plan.json` with an
+   asset class per element (`independent_sprite`, `reusable_component`,
+   `modular_piece`, `continuous_background`, `native_ui`, `effect`), and writes
+   a dependency graph (`dependency_graph.json` and a Mermaid `.mmd`).
+2. **Generate** - `framework.cli generate [--only id]` writes the PNG assets
+   into the Godot project from `generators/*`. `--only` regenerates one asset
+   and leaves the rest, and the layout, alone.
+3. **Manifest** - `framework.cli manifest` inspects every asset (the skill's
+   `pixel_art.py inspect` plus extended metrics and contact sheets), then writes
+   `assets_manifest.json`, `data/characters/*.json`, atlases, layout data and
+   `inspection_report.json`. Each record carries id, class, generator, size,
+   origin, layer, node type, palette, hash, inspection, atlas rect, scene
+   refs and status. `framework.manifest.validate_manifest` checks unique ids
+   and textures, valid sizes and origins, hashes, passing inspection and known
+   scene refs. Schema: `schema/production_manifest.schema.json`.
+4. **Export** - `framework.cli export` copies the runtime scripts, the eight
+   Godot MCP project tools and the MCP addon into the project, and ensures the
+   pixel settings in `project.godot` (nearest filter, pixel snap, 1402x1122,
+   `gl_compatibility`, `MCPRuntimeProbe` autoload, `godot_mcp` editor plugin).
+5. **Assemble and check in Godot** - `godot_project_build_scene_from_manifest`
+   builds the scenes in the editor from `data/scene/layout.json`, expand
+   instances so every character and prop can be moved, and save them as
+   `.tscn`. `validate` checks texture references and pixel settings. `capture`
+   launches the game once for a runtime QA pass (`qa/running_scene.png`,
+   `qa/qa_report.json`). `framework.cli refresh` folds those results back into
+   the manifest, and `status` prints the stage summary.
+
+## New files (Part 2)
+
+| Folder | Contents | Size |
+|---|---|---|
+| `framework/` | `cli.py` (124 lines, 8 commands), `pipeline.py` (469, stage orchestration), `decomposition.py` (287, archetypes, reference analysis, plan, graph), `style_profiles.py` (199, independent OKLab profile per reference), `imaging.py` (196, inspection wrapper, dHash, contact sheets), `manifest.py` (112, record, validate, status, snapshot) | 6 files, about 1,400 lines |
+| `generators/` | `core/` (artkit, palette, emblems, stained glass Voronoi, arch/floor, UI, effects, vendored `pixel_art.py` and `pixelforge.py`), `architecture/` (columns, walls, arcade, gothic arch), `characters/` (parametric robed figure builder, 16 congregation designs, priest, portraits), `props/` (helpers, altars, banners, urns, candlesticks, books, pews, chalice, censer), `environments/` (apse backdrop), `cathedral/` (asset index + scene layout data) | 21 files, about 7,500 lines |
+| `godot_integration/project_tools/` | 7 `@tool` scripts copied to `<project>/tools/mcp/`: `import`, `build_scene`, `place`, `update`, `validate`, `capture`, plus shared `scene_lib.gd`; together they expose the 8 `godot_project_*` MCP tools | 7 files, about 500 lines |
+| `godot_integration/scripts/` | Runtime GDScript copied to `<project>/scripts/`: `scene_manager.gd` (QA report + screenshot + quit), `character_controller.gd`, `character_portrait.gd`, `objective_panel.gd`, `statistics_panel.gd`, `bottom_toolbar.gd`, `ui_manager.gd` | 7 files, about 720 lines |
+| `skills/` | 11 new specialised skills, one `SKILL.md` each: `scene-decomposition`, `character-production`, `architectural-generation`, `environment-composition`, `prop-generation`, `palette-and-material-design`, `pixel-art-inspection`, `godot-mcp-integration`, `godot-scene-assembly`, `godot-asset-import`, `scene-validation` | 11 files |
+| `measurements/styles/` | Five independent style profiles (`dark_fantasy_environment` verified on `6.png`; `decorative_ui`, `isometric_urban_architecture`, `fantasy_character`, `industrial_architecture` assumed on `5.png`, `4.png`, `3.png`, `2.png`) plus `index.json` with sources and confidence | 6 files |
+| `measurements/inspection/` | `cathedral_001_manifest.json`, a snapshot of the live production manifest of the cathedral scene (337 KB) | 1 file |
+| `docs/SCENE_FRAMEWORK.md` | Pipeline diagram, folder layout, CLI table, plan/manifest/graph reference, style profile table, Godot tool list, session example, limits | 9 KB |
+| `schema/production_manifest.schema.json` | JSON Schema (draft 2020-12) for the production manifest | 6 KB |
+| `tools/preview_ascii.py` | Text review helper: stats and an ASCII luminance view of a PNG, with optional crop | 30 lines |
+
+## Changed files (Part 2)
+
+- `skills/pixel-art-studio/SKILL.md` (+16 lines): adds a "Scene production
+  framework (extension)" section. It shows the pipeline, points to
+  `docs/SCENE_FRAMEWORK.md` and the 11 specialised skills, and states that the
+  earlier prototypes (`hero-knight`, `hero-knight-hd`, `iso-block` and their
+  `output/` runs) stay unchanged. The rest of the skill is unchanged.
+- `README.md` (+9 lines): adds the "Scene production framework (fork extension)"
+  section at the end. This update expands it and adds a contents entry, a
+  bullet in "What changed in this fork", and the summary below.
+- `README.zh-CN.md`: this update mirrors the same section and bullet in Chinese.
+- `CHANGES.md`: this Part 2.
+
+## Results recorded in the snapshot
+
+From `measurements/inspection/cathedral_001_manifest.json` (checked with
+`framework.manifest.validate_manifest` and `status_summary` in this repo):
+
+- **Validation:** no errors. All 86 assets pass inspection.
+- **Assets:** 86 total, all generated, inspected, approved and exported; 86 are
+  marked `godot_imported`. By category: architecture 22, character 17, effect
+  11, prop 17, ui 12, vegetation 4, portrait 2, environment 1.
+- **Scene:** 66 assets are placed in the scene. 27 independent character
+  members (26 congregation plus the High Priest).
+- **Godot:** 11 scenes saved in the editor (`cathedral`, `priest`,
+  `congregation_character`, `altar`, `candle_cluster`,
+  `cathedral_architecture`, `game_ui`, `objective_panel`,
+  `statistics_panel`, `character_portrait`, `bottom_toolbar`).
+- **Runtime QA:** reported as passed in the snapshot. The screenshot path is
+  `F:/game projects/CathedralRPG/qa/running_scene.png`, which is outside this
+  repository.
+
+These numbers come from the recorded run of the sibling Godot project
+`CathedralRPG`, which lives outside this repository.
+
+## Verification done in this repository
+
+- All 26 Python files in `framework/`, `generators/` and `tools/` compile with
+  `python -m py_compile` (using `.venv`).
+- `python -m framework.cli --help` runs and lists the commands.
+- `tools/preview_ascii.py output/hero-knight-hd/pixelized/pixelized.png 40`
+  prints the stats (160x160, 28 colors, 13,463 visible pixels) and the ASCII
+  view.
+- `framework.manifest.validate_manifest` on the manifest snapshot returns an
+  empty error list, and `status_summary` returns the figures above.
+
+Not run here: the full `python -m framework.cli all`, `export`, `refresh` and
+the Godot steps. They need a sibling Godot 4.8 project, the Godot binary and
+Godot Editor MCP, which are not in this repository.
+
+## Known limits (Part 2)
+
+- Only the cathedral archetype has real generators. The other archetypes in
+  `framework/decomposition.py` (town square, street, urban building, harbor,
+  interior) make valid plans, but their generator functions are placeholders.
+- Two paths are fixed to the author's machine: the default project folder
+  (`FORK.parent / "CathedralRPG"`) and the MCP addon fallback
+  (`F:\game\addons\godot_mcp`). The addon and the generated Godot project are
+  not in this repository.
+- The reference images `2.png` to `6.png` are not in this repository, so
+  `measurements/styles/*.json` are saved snapshots; only `6.png` is marked as
+  a verified profile mapping, the other four are marked as assumed.
+- Quality checks are numeric and text-based (inspection metrics, luminance
+  statistics, ASCII previews, QA report fields). No visual review was done.
+- The MCP tools `place_asset` and `update_asset_transform` are not undoable
+  from the editor undo history; lasting layout changes belong in
+  `generators/cathedral/layout.py` followed by a rebuild.

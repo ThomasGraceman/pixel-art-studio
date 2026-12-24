@@ -117,3 +117,19 @@ Summarize the files and key design choices in a few lines. Keep originals intact
 - Regenerating output replaces existing files. Use a fresh output folder rather than overwriting the user's edits.
 
 The bundled [Kenney reference tiles](assets/kenney/ATTRIBUTION.md) (CC0) illustrate compact sprites, modular scenes, and small UI components.
+
+
+## Scene production framework (extension)
+
+This skill is the artistic-production core of a larger pipeline implemented in the fork:
+
+```text
+description/references -> framework.cli decompose -> scene_plan.json + dependency graph
+   -> generators/* (this skill's art code) -> inspect (pixel_art.py + framework.imaging)
+   -> assets_manifest.json -> Godot MCP project tools -> live editor scene assembly
+   -> runtime QA (qa/running_scene.png, qa/qa_report.json) -> iterative refinement
+```
+
+- Full pipeline: `python -m framework.cli all --ref 6.png` (see `docs/SCENE_FRAMEWORK.md`).
+- Specialised skills live in sibling folders: `scene-decomposition`, `character-production`, `architectural-generation`, `environment-composition`, `prop-generation`, `palette-and-material-design`, `pixel-art-inspection`, `godot-mcp-integration`, `godot-scene-assembly`, `godot-asset-import`, `scene-validation`.
+- Existing prototype generators (`assets/generated/hero-knight-hd`, `assets/generated/iso-block`) and their outputs (`output/hero-knight-hd`, `output/iso-block`) are preserved unchanged.

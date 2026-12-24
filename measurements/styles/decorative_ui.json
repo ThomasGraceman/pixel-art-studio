@@ -1,0 +1,337 @@
+{
+  "profile": "decorative_ui",
+  "status": "extracted",
+  "use": "urban game screenshot: HUD layout conventions and decorative UI reference",
+  "mapping_confidence": "assumed",
+  "sources": [
+    {
+      "file": "5.png",
+      "path": "F:\\game projects\\5.png",
+      "size": [
+        1672,
+        941
+      ],
+      "sha256": "bf8b8799a97bef70"
+    }
+  ],
+  "luminance": {
+    "grid_3x3": [
+      119.4,
+      62.6,
+      34.7,
+      79.7,
+      56.0,
+      38.9,
+      72.8,
+      52.4,
+      25.6
+    ],
+    "mean": 60.2,
+    "contrast_std": 42.7,
+    "p05": 20,
+    "p50": 46,
+    "p95": 159,
+    "saturation_mean": 33.8
+  },
+  "palette": {
+    "distinct_visible_colors": 19497,
+    "clusters": [
+      {
+        "hex": "#1a1817",
+        "share": 0.0974,
+        "family": "neutral",
+        "oklab_l": 0.2109
+      },
+      {
+        "hex": "#151414",
+        "share": 0.079,
+        "family": "neutral",
+        "oklab_l": 0.1924
+      },
+      {
+        "hex": "#1d1b1a",
+        "share": 0.0685,
+        "family": "neutral",
+        "oklab_l": 0.224
+      },
+      {
+        "hex": "#211e1d",
+        "share": 0.0435,
+        "family": "neutral",
+        "oklab_l": 0.238
+      },
+      {
+        "hex": "#242220",
+        "share": 0.0354,
+        "family": "neutral",
+        "oklab_l": 0.2534
+      },
+      {
+        "hex": "#282524",
+        "share": 0.0318,
+        "family": "neutral",
+        "oklab_l": 0.2674
+      },
+      {
+        "hex": "#2c2826",
+        "share": 0.0302,
+        "family": "neutral",
+        "oklab_l": 0.2804
+      },
+      {
+        "hex": "#111011",
+        "share": 0.0279,
+        "family": "neutral",
+        "oklab_l": 0.1747
+      },
+      {
+        "hex": "#302b29",
+        "share": 0.0249,
+        "family": "neutral",
+        "oklab_l": 0.2937
+      },
+      {
+        "hex": "#312e2d",
+        "share": 0.021,
+        "family": "neutral",
+        "oklab_l": 0.304
+      },
+      {
+        "hex": "#3b3635",
+        "share": 0.0189,
+        "family": "neutral",
+        "oklab_l": 0.3377
+      },
+      {
+        "hex": "#353332",
+        "share": 0.0173,
+        "family": "neutral",
+        "oklab_l": 0.3228
+      },
+      {
+        "hex": "#403c3a",
+        "share": 0.0172,
+        "family": "neutral",
+        "oklab_l": 0.3595
+      },
+      {
+        "hex": "#58514e",
+        "share": 0.0166,
+        "family": "neutral",
+        "oklab_l": 0.4407
+      },
+      {
+        "hex": "#4f4946",
+        "share": 0.0164,
+        "family": "neutral",
+        "oklab_l": 0.4103
+      },
+      {
+        "hex": "#474240",
+        "share": 0.0154,
+        "family": "neutral",
+        "oklab_l": 0.3834
+      },
+      {
+        "hex": "#635955",
+        "share": 0.0117,
+        "family": "neutral",
+        "oklab_l": 0.4723
+      },
+      {
+        "hex": "#6f655f",
+        "share": 0.0077,
+        "family": "neutral",
+        "oklab_l": 0.5142
+      },
+      {
+        "hex": "#392f2c",
+        "share": 0.0068,
+        "family": "neutral",
+        "oklab_l": 0.3151
+      },
+      {
+        "hex": "#4e2421",
+        "share": 0.004,
+        "family": "red",
+        "oklab_l": 0.3178
+      },
+      {
+        "hex": "#b3b2be",
+        "share": 0.0036,
+        "family": "neutral",
+        "oklab_l": 0.7681
+      },
+      {
+        "hex": "#5e2e29",
+        "share": 0.0032,
+        "family": "red",
+        "oklab_l": 0.3636
+      },
+      {
+        "hex": "#9c9aa2",
+        "share": 0.003,
+        "family": "neutral",
+        "oklab_l": 0.6904
+      },
+      {
+        "hex": "#7f7979",
+        "share": 0.0023,
+        "family": "neutral",
+        "oklab_l": 0.5814
+      }
+    ],
+    "hue_family_shares": {
+      "neutral": 0.5965,
+      "red": 0.0072
+    }
+  },
+  "ramps": [
+    {
+      "family": "neutral",
+      "shades": [
+        {
+          "hex": "#111011",
+          "oklab_l": 0.1747,
+          "share": 0.0279
+        },
+        {
+          "hex": "#151414",
+          "oklab_l": 0.1924,
+          "share": 0.079
+        },
+        {
+          "hex": "#1a1817",
+          "oklab_l": 0.2109,
+          "share": 0.0974
+        },
+        {
+          "hex": "#1d1b1a",
+          "oklab_l": 0.224,
+          "share": 0.0685
+        },
+        {
+          "hex": "#211e1d",
+          "oklab_l": 0.238,
+          "share": 0.0435
+        },
+        {
+          "hex": "#242220",
+          "oklab_l": 0.2534,
+          "share": 0.0354
+        },
+        {
+          "hex": "#282524",
+          "oklab_l": 0.2674,
+          "share": 0.0318
+        },
+        {
+          "hex": "#2c2826",
+          "oklab_l": 0.2804,
+          "share": 0.0302
+        },
+        {
+          "hex": "#302b29",
+          "oklab_l": 0.2937,
+          "share": 0.0249
+        },
+        {
+          "hex": "#312e2d",
+          "oklab_l": 0.304,
+          "share": 0.021
+        },
+        {
+          "hex": "#392f2c",
+          "oklab_l": 0.3151,
+          "share": 0.0068
+        },
+        {
+          "hex": "#353332",
+          "oklab_l": 0.3228,
+          "share": 0.0173
+        },
+        {
+          "hex": "#3b3635",
+          "oklab_l": 0.3377,
+          "share": 0.0189
+        },
+        {
+          "hex": "#403c3a",
+          "oklab_l": 0.3595,
+          "share": 0.0172
+        },
+        {
+          "hex": "#474240",
+          "oklab_l": 0.3834,
+          "share": 0.0154
+        },
+        {
+          "hex": "#4f4946",
+          "oklab_l": 0.4103,
+          "share": 0.0164
+        },
+        {
+          "hex": "#58514e",
+          "oklab_l": 0.4407,
+          "share": 0.0166
+        },
+        {
+          "hex": "#635955",
+          "oklab_l": 0.4723,
+          "share": 0.0117
+        },
+        {
+          "hex": "#6f655f",
+          "oklab_l": 0.5142,
+          "share": 0.0077
+        },
+        {
+          "hex": "#7f7979",
+          "oklab_l": 0.5814,
+          "share": 0.0023
+        },
+        {
+          "hex": "#9c9aa2",
+          "oklab_l": 0.6904,
+          "share": 0.003
+        },
+        {
+          "hex": "#b3b2be",
+          "oklab_l": 0.7681,
+          "share": 0.0036
+        }
+      ]
+    },
+    {
+      "family": "red",
+      "shades": [
+        {
+          "hex": "#4e2421",
+          "oklab_l": 0.3178,
+          "share": 0.004
+        },
+        {
+          "hex": "#5e2e29",
+          "oklab_l": 0.3636,
+          "share": 0.0032
+        }
+      ]
+    }
+  ],
+  "outline": {
+    "darkest": "#000102",
+    "near_black_pixels": 5516,
+    "share": 0.1182
+  },
+  "pixel_scale": {
+    "grid_pitch": 0,
+    "grid_pitch_confidence": 0.0,
+    "native_pixel_size": [
+      1672,
+      941
+    ]
+  },
+  "binary_alpha": true,
+  "notes": "Extracted with OKLab k-means (style_extract helpers; large references nearest-neighbour subsampled to 288px, top 3500 colours clustered, k=24, 2 restarts) + luminance/saturation stats computed on the full-resolution reference. Independent profile - never merged with other references.",
+  "generated_at": "2026-12-24T17:53:16Z"
+}

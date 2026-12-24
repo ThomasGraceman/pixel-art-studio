@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-24T17:53:50Z",
+  "profiles": {
+    "dark_fantasy_environment": {
+      "status": "extracted",
+      "sources": [
+        "6.png"
+      ],
+      "mapping_confidence": "verified"
+    },
+    "decorative_ui": {
+      "status": "extracted",
+      "sources": [
+        "5.png"
+      ],
+      "mapping_confidence": "assumed"
+    },
+    "isometric_urban_architecture": {
+      "status": "extracted",
+      "sources": [
+        "4.png"
+      ],
+      "mapping_confidence": "assumed"
+    },
+    "fantasy_character": {
+      "status": "extracted",
+      "sources": [
+        "3.png"
+      ],
+      "mapping_confidence": "assumed"
+    },
+    "industrial_architecture": {
+      "status": "extracted",
+      "sources": [
+        "2.png"
+      ],
+      "mapping_confidence": "assumed"
+    }
+  }
+}

@@ -29,7 +29,7 @@
 
 ## 关于本分支
 
-> 我是 **Taha "Bartender" Hoseinpour**（[@ThomasGraceman](https://github.com/ThomasGraceman)）。我在 SUT 学习理论计算机科学，调校作品就像调咖啡：先量好，再复现，趁热上桌。这是我对 [MingfengHong/pixel-art-studio](https://github.com/MingfengHong/pixel-art-studio) 的分支。上游的 Skill 保持原样，我只在上面加了一条路线：把参考图交给助手，它测量风格、用代码写出像素，再循环检查结果。
+> 我是 **Taha "Bartender" Hoseinpour**（[@ThomasGraceman](https://github.com/ThomasGraceman)）。我在 SUT 学习理论计算机科学，调校作品就像调咖啡：先量好，再复现，趁热上桌。这是我对 [MingfengHong/pixel-art-studio](https://github.com/MingfengHong/pixel-art-studio) 的分支。上游的 Skill 保持原样，我在上面加了两层：一层按参考图风格用代码写像素，另一层从计划、生成、检查到组装整个 Godot 场景。
 >
 > [我的主页](https://thomasgraceman.github.io/) · [仓库变更](#本分支的变更) · [完整分析](CHANGES.md)
 
@@ -39,7 +39,8 @@
 - **五个新工具。** `style_extract.py` 从参考图读取风格。`pixelize.py` 把任意图像对齐到干净的网格与调色板。`generate_set.py` 一条命令完成渲染、像素化与检查。`pixelforge.py` 是带 OKLCH 阶梯与等距投影辅助的绘图库。`ascii_preview.py` 把素材打印成文本，供无法查看图像的模型检查。
 - **三个生成示例。** `hero-knight`（64×64，纯 Pillow）、`hero-knight-hd`（160×160，基于 `pixelforge`，经过 3 轮审阅）和 `iso-block`（256×256 等距建筑，经过 3 轮审阅）。三者都通过 `inspect`。
 - **实测风格档案。** `measurements/` 保存三张 256×256 参考图的风格档案、调色板预览、对照图，以及分块尺寸的测试结果。
-- **文档。** [CHANGES.md](CHANGES.md) 说明分析和结果。本 README 与[英文 README](README.md) 介绍新路线。其他上游文件未改动。
+- **场景生产框架。** `python -m framework.cli` 按描述和参考图制定场景计划，生成并检查 86 个独立素材，导出到 Godot 4.8 项目，再通过 Godot Editor MCP 在编辑器内组装并校验 11 个场景。见[下文](#scene-production-framework-fork-extension)和 [docs/SCENE_FRAMEWORK.md](docs/SCENE_FRAMEWORK.md)。
+- **文档。** [CHANGES.md](CHANGES.md) 说明两部分的分析和结果。本 README 与[英文 README](README.md) 介绍新路线。其他上游文件未改动。
 
 ## 目录
 
@@ -57,6 +58,7 @@
 - [仓库结构](#仓库结构)
 - [参与贡献](#参与贡献)
 - [致谢与许可](#致谢与许可)
+- [场景生产框架](#scene-production-framework-fork-extension)
 
 ## 可以制作什么
 
@@ -439,3 +441,45 @@ pixel-art-studio/
 Skill 遵循 [Agent Skills 规范](https://agentskills.io/specification)，组织方式参考了 [Anthropic Skills](https://github.com/anthropics/skills)、[Superpowers](https://github.com/obra/superpowers) 和 [pixel-art](https://github.com/wan-huiyan/pixel-art)。
 
 代码与文档采用 [MIT](LICENSE) 许可。附带美术素材的许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+
+---
+
+## Scene production framework (fork extension)
+
+本分支在像素素材生成器之上加入了场景生产流程：`python -m framework.cli all` 把描述与参考图变成计划，生成并检查独立素材，导出到 Godot 4.8 项目，再通过 Godot Editor MCP 的项目工具在实时编辑器中组装和校验场景。详见 [docs/SCENE_FRAMEWORK.md](docs/SCENE_FRAMEWORK.md)、`skills/` 下的 11 个专门 Skill，以及 [CHANGES.md](CHANGES.md) 第二部分的分析。
+
+```text
+description + references
+   -> framework.cli decompose   scene_plan.json + dependency graph (.json / .mmd)
+   -> framework.cli generate    generators/* -> PNG assets in the Godot project
+   -> framework.cli manifest    inspect -> assets_manifest.json, atlases, layout.json
+   -> framework.cli export      runtime scripts, Godot MCP project tools, addon, settings
+   -> Godot MCP project tools   import / build scenes in the live editor / validate / capture
+   -> framework.cli refresh     fold import, build and runtime QA results into the manifest
+```
+
+| 命令 | 作用 |
+|---|---|
+| `python -m framework.cli profiles` | 从参考图提取风格档案，写入 `measurements/styles/`。 |
+| `python -m framework.cli decompose` | 由描述和参考图生成 `scene_plan.json` 与依赖图。 |
+| `python -m framework.cli generate [--only id]` | 生成全部素材，或按 id 生成单个素材。 |
+| `python -m framework.cli export` | 复制脚本、8 个 `godot_project_*` MCP 工具、插件与像素设置。 |
+| `python -m framework.cli manifest` | 检查全部素材、校验、写出清单、图集与布局数据。 |
+| `python -m framework.cli refresh` / `status` | 把 Godot 结果写回清单 / 打印阶段摘要。 |
+| `python -m framework.cli all` | 缺档案时先提取，然后 decompose、generate、export、manifest。 |
+
+本分支新增：
+
+- **`framework/`**（约 1,400 行）：命令行、阶段编排、原型知识库与参考图分析、独立的 OKLab 风格档案、带对照图的检查封装、清单的记录/校验/状态。
+- **`generators/`**（约 7,500 行）：18 个生成器模块，另附两个绘图工具的副本。包括核心工具与调色板、哥特建筑、彩窗、参数化长袍角色（16 个会众设计加 High Priest）、头像、道具、UI 美术、特效，以及大教堂的演示与布局数据。
+- **`godot_integration/`**：7 个 `@tool` 工程工具脚本（8 个 `godot_project_*` MCP 工具：导入、搭场景、放置、更新、校验引用、校验像素设置、截图）和 7 个运行时脚本（场景管理、角色控制、头像、目标面板、统计面板、工具栏、UI 管理）。
+- **`skills/`**：11 个专门 Skill，覆盖场景拆解、角色制作、建筑生成、环境构图、道具、调色板与材质、检查、Godot MCP、场景组装、素材导入与场景校验。
+- **`measurements/styles/`** 与 **`measurements/inspection/`**：5 份风格档案和大教堂生产清单快照。**`schema/`** 与 **`docs/`**：清单 JSON Schema 和框架指南。**`tools/preview_ascii.py`**：把 PNG 打印成文本预览。
+
+清单快照（[`measurements/inspection/cathedral_001_manifest.json`](measurements/inspection/cathedral_001_manifest.json)）记录的结果：
+
+- 86 个素材已生成、检查并导出，86 个全部通过检查（建筑 22、角色 17、道具 17、UI 12、特效 11、植物 4、头像 2、环境 1）。
+- 场景中放置了 66 个素材，其中 27 个角色可独立移动。
+- 在 Godot 编辑器中保存了 11 个场景，运行时 QA 检查通过。
+
+局限：只有大教堂原型有真正的生成器；其他原型只能生成计划，生成器是占位。默认项目目录（`../CathedralRPG`）和 MCP 插件路径固定在作者机器上。参考图与生成的 Godot 项目不在本仓库中。检查基于数值和文本，没有目视审阅。

@@ -29,7 +29,7 @@ Describe what you want, share a reference or palette, and get editable sources w
 
 ## About this fork
 
-> I am **Taha "Bartender" Hoseinpour** ([@ThomasGraceman](https://github.com/ThomasGraceman)). I study theoretical computer science at SUT, and I serve my art the way I serve coffee: measured, repeatable, and hot. This is my fork of [MingfengHong/pixel-art-studio](https://github.com/MingfengHong/pixel-art-studio). I keep the upstream skill as it is and add one route on top: give the agent reference art, and it measures the style, writes the pixels in code, and checks the result in a loop.
+> I am **Taha "Bartender" Hoseinpour** ([@ThomasGraceman](https://github.com/ThomasGraceman)). I study theoretical computer science at SUT, and I serve my art the way I serve coffee: measured, repeatable, and hot. This is my fork of [MingfengHong/pixel-art-studio](https://github.com/MingfengHong/pixel-art-studio). I keep the upstream skill as it is and add two layers on top: a route that matches the style of reference art with code-authored pixels, and a scene pipeline that plans, generates, inspects and assembles a whole Godot scene.
 >
 > [My site](https://thomasgraceman.github.io/) · [What I changed below](#what-changed-in-this-fork) · [Full analysis](CHANGES.md)
 
@@ -39,7 +39,8 @@ Describe what you want, share a reference or palette, and get editable sources w
 - **Five new tools.** `style_extract.py` reads the style from references. `pixelize.py` snaps any image onto a clean grid and palette. `generate_set.py` runs render, pixelize and inspect in one command. `pixelforge.py` is a drawing library with OKLCH ramps and isometric helpers. `ascii_preview.py` prints an asset as text for review without vision.
 - **Three generated examples.** `hero-knight` (64×64, plain Pillow), `hero-knight-hd` (160×160, `pixelforge`, 3 critique rounds) and `iso-block` (256×256 isometric building, 3 critique rounds). All three pass `inspect`.
 - **Measured style profile.** `measurements/` holds the profile from three 256×256 references, the palette preview, the comparison sheets, and the block-size test runs.
-- **Docs.** [CHANGES.md](CHANGES.md) explains the analysis and the results. This README and [the Chinese README](README.zh-CN.md) describe the new route. The other upstream files are unchanged.
+- **Scene production framework.** `python -m framework.cli` plans a scene from a description and references, generates and inspects 86 independent assets, exports them into a Godot 4.8 project, then builds and validates 11 scenes inside the live editor through Godot Editor MCP. See [below](#scene-production-framework-fork-extension) and [docs/SCENE_FRAMEWORK.md](docs/SCENE_FRAMEWORK.md).
+- **Docs.** [CHANGES.md](CHANGES.md) explains the analysis and the results of both parts. This README and [the Chinese README](README.zh-CN.md) describe the new route. The other upstream files are unchanged.
 
 ## Contents
 
@@ -57,6 +58,7 @@ Describe what you want, share a reference or palette, and get editable sources w
 - [Repository layout](#repository-layout)
 - [Contributing](#contributing)
 - [Credits and license](#credits-and-license)
+- [Scene production framework](#scene-production-framework-fork-extension)
 
 ## What you can make
 
@@ -439,3 +441,45 @@ The bundled references include 33 tiles from [Kenney](https://kenney.nl/assets)'
 The skill follows the [Agent Skills specification](https://agentskills.io/specification), with inspiration from [Anthropic Skills](https://github.com/anthropics/skills), [Superpowers](https://github.com/obra/superpowers), and [pixel-art](https://github.com/wan-huiyan/pixel-art).
 
 Code and documentation are licensed under [MIT](LICENSE). Included artwork is described in [third-party notices](THIRD_PARTY_NOTICES.md).
+
+---
+
+## Scene production framework (fork extension)
+
+This fork adds a scene-production pipeline on top of the pixel-art generators: `python -m framework.cli all` turns a description/reference into a plan, generates + inspects independent assets, exports them into a Godot 4.8 project and assembles/validates the scenes inside the live editor through Godot Editor MCP project tools. See [docs/SCENE_FRAMEWORK.md](docs/SCENE_FRAMEWORK.md), the 11 specialised skills under `skills/`, and [CHANGES.md](CHANGES.md) Part 2 for the full analysis.
+
+```text
+description + references
+   -> framework.cli decompose   scene_plan.json + dependency graph (.json / .mmd)
+   -> framework.cli generate    generators/* -> PNG assets in the Godot project
+   -> framework.cli manifest    inspect -> assets_manifest.json, atlases, layout.json
+   -> framework.cli export      runtime scripts, Godot MCP project tools, addon, settings
+   -> Godot MCP project tools   import / build scenes in the live editor / validate / capture
+   -> framework.cli refresh     fold import, build and runtime QA results into the manifest
+```
+
+| Command | What it does |
+|---|---|
+| `python -m framework.cli profiles` | Extract style profiles from references into `measurements/styles/`. |
+| `python -m framework.cli decompose` | Description and references to `scene_plan.json` and a dependency graph. |
+| `python -m framework.cli generate [--only id]` | Generate all assets, or one asset by id. |
+| `python -m framework.cli export` | Copy scripts, the eight `godot_project_*` MCP tools, the addon and pixel settings. |
+| `python -m framework.cli manifest` | Inspect every asset, validate, write the manifest, atlases and layout data. |
+| `python -m framework.cli refresh` / `status` | Fold Godot results into the manifest / print the stage summary. |
+| `python -m framework.cli all` | Profiles if missing, then decompose, generate, export, manifest. |
+
+What the fork adds:
+
+- **`framework/`** (~1,400 lines): CLI, stage orchestration, archetype knowledge base and reference analysis, independent OKLab style profiles, inspection wrapper with contact sheets, manifest record/validate/status.
+- **`generators/`** (about 7,500 lines): 18 generator modules plus a vendored copy of the two drawing tools. Core toolkit and palette, gothic architecture, stained glass, parametric robed characters (16 congregation designs plus the High Priest), portraits, props, UI art, effects, and the cathedral demo and layout data.
+- **`godot_integration/`**: 7 `@tool` project-tool scripts (8 `godot_project_*` MCP tools: import, build scene, place, update, validate references, validate pixel settings, capture) and 7 runtime scripts (scene manager, character controller, portrait, objective panel, statistics panel, toolbar, UI manager).
+- **`skills/`**: 11 specialised skills for scene decomposition, character production, architecture, environment composition, props, palette and materials, inspection, Godot MCP, scene assembly, asset import and validation.
+- **`measurements/styles/`** and **`measurements/inspection/`**: five style profiles and a snapshot of the cathedral production manifest. **`schema/`** and **`docs/`**: the manifest JSON Schema and the framework guide. **`tools/preview_ascii.py`**: text preview of a PNG.
+
+Result recorded in the manifest snapshot ([`measurements/inspection/cathedral_001_manifest.json`](measurements/inspection/cathedral_001_manifest.json)):
+
+- 86 assets generated, inspected and exported, and all 86 pass inspection (architecture 22, character 17, prop 17, ui 12, effect 11, vegetation 4, portrait 2, environment 1).
+- 66 assets placed in the scene, with 27 independently movable characters.
+- 11 scenes saved inside the Godot editor and the runtime QA check passed.
+
+Limits: only the cathedral archetype has real generators; the other archetypes make plans with placeholder generators. The default project folder (`../CathedralRPG`) and the MCP addon path are fixed to the author's machine. The reference images and the generated Godot project are not in this repository. Checks are numeric and text-based, not visual.
